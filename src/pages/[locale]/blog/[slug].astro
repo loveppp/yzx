@@ -84,7 +84,6 @@ const jsonLd = {
               class:list={['aspect-video w-full', entry.data.heroImageIllustration ? 'object-contain' : 'object-cover']}
               loading="eager"
             />
-            {entry.data.heroImageIllustration && <figcaption class="px-4 py-2 text-xs text-slate-600">{locale === 'zh' ? 'AI 生成的示意图，实际产品以确认图纸为准。' : locale === 'vi' ? 'Hình minh họa do AI tạo; sản phẩm thực tế theo bản vẽ đã xác nhận.' : 'AI-generated illustration; actual components follow the approved drawing.'}</figcaption>}
           </figure>
         )
       }
