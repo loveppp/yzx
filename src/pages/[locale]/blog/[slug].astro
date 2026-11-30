@@ -33,7 +33,7 @@ const jsonLd = {
   headline: title,
   description: description,
   datePublished: entry.data.pubDate.toISOString(),
-  dateModified: entry.data.pubDate.toISOString(),
+  dateModified: (entry.data.updatedDate ?? entry.data.pubDate).toISOString(),
   image: entry.data.heroImage ? new URL(entry.data.heroImage, Astro.site ?? 'https://yzxprecision.com').href : undefined,
   author: {
     '@type': 'Organization',

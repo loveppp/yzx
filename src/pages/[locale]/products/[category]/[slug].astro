@@ -49,26 +49,8 @@ const schema={
   url:new URL(productPath(product,locale),site).href,
   brand:{'@type':'Brand',name:'YZX Precision'},
   ...(product.image?{image:new URL(product.image,site).href}:{}),
-  offers:{
-    '@type':'AggregateOffer',
-    priceCurrency:'USD',
-    lowPrice:'0.80',
-    highPrice:'85.00',
-    offerCount:'100',
-    availability:'https://schema.org/InStock',
-    itemCondition:'https://schema.org/NewCondition',
-    url:new URL(productPath(product,locale),site).href,
-    seller:{
-      '@type':'Organization',
-      name:'YZX Precision'
-    }
-  }
-  // aggregateRating 已移除（2026-11）：此前硬编码的 4.9 分 / 36 条评价为虚构数据，
-  // Google 明令禁止 Product 结构化数据中的 self-serving reviews（商家自评），
-  // 虚构评分会导致富媒体结果被收回，严重时触发结构化数据作弊的人工处罚。
-  // Product 富媒体结果仍可通过上面的 offers 保持资格，不受影响。
-  // 若日后要恢复评分展示，只允许接入真实第三方来源（如 Google Business Profile / 阿里国际站），
-  // 且必须有可核验的评价条数与分数。
+  // These made-to-order families do not have verified prices or stock levels.
+  // Add offers only when product-specific, customer-visible data is available.
 };
 function getSeoTitle(p: CatalogProduct, loc: Locale, productName: string): string {
   if (loc === 'zh') {
@@ -86,7 +68,7 @@ function getSeoTitle(p: CatalogProduct, loc: Locale, productName: string): strin
   }
   // English high-CTR SEO titles targeted for high-intent B2B search queries (from Google Search Console)
   if (p.id === 'carbide-punches') {
-    return `Custom Carbide Punches & Pilot Pins — China Manufacturer | YZX Precision`;
+    return `Carbide Pilot Punches & Custom Die Punches | YZX Precision`;
   }
   if (p.id === 'hss-punches') {
     return `Precision HSS Punches & Piercing Dies — China Manufacturer (SKH-51/ASP23) | YZX Precision`;
@@ -118,7 +100,7 @@ function getSeoDescription(p: CatalogProduct, loc: Locale): string {
     return `${summary} Nhà sản xuất linh kiện khuôn mẫu chính xác từ Thâm Quyến (Trung Quốc) gia công theo bản vẽ STEP/CAD/PDF, độ chính xác ±0.002mm, báo giá trong 2 giờ.`;
   }
   if (p.id === 'carbide-punches') {
-    return `Direct China manufacturer of custom tungsten carbide punches, precision pilot punches with bullet lead-in, and key flat shank pins in CD650/V30. Factory in Shenzhen holding ±0.002mm. 2-hr CAD quote.`;
+    return `Custom carbide pilot punches and die punches for progressive stamping. Explore straight and key flat shanks, lead-in profiles and drawing-based quotations.`;
   }
   if (p.id === 'hss-punches') {
     return `Direct China manufacturer of precision HSS punches and forming dies in SKH-51, M2 & ASP-23 powder steel based in Shenzhen. High wear resistance and chipping toughness. 2-hr quote.`;
@@ -183,6 +165,22 @@ const pageDescription = getSeoDescription(product!, locale);
       </style>
     )}
     <CatalogFamilyDetails product={product} locale={locale}/>
+    {locale === 'en' && product.id === 'carbide-punches' && (
+      <section class="mt-12 border-t border-borui-navy/10 pt-8" aria-labelledby="pilot-selection-heading">
+        <h2 id="pilot-selection-heading" class="text-2xl">Choosing a carbide pilot punch</h2>
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">Pilot punches locate a strip through a pre-pierced hole in progressive dies. When requesting a carbide straight pilot punch, identify the locating diameter and length, lead-in profile, mounting shank and critical tolerances on the drawing. A key flat shank can be specified when the tooling requires an oriented mounting feature.</p>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">For replacement tooling, include the mating hole or mounting dimensions, material grade if known, quantity and any wear or chipping concerns. Geometry, material and tolerances are confirmed against the drawing and application.</p>
+        <p class="mt-4 text-sm"><a class="font-medium text-borui-primary underline underline-offset-4" href="/en/blog/pilot-punches-stepped-punches-guide/">Read the pilot and stepped punch selection guide →</a></p>
+      </section>
+    )}
+    {locale === 'en' && product.id === 'straight-ejector-pins' && (
+      <section class="mt-12 border-t border-borui-navy/10 pt-8" aria-labelledby="straight-pin-selection-heading">
+        <h2 id="straight-pin-selection-heading" class="text-2xl">Straight ejector pins and core pins: what to specify</h2>
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">A straight ejector pin helps release a molded part; a straight core pin forms or defines a feature in the mold. The required working end, fit and surface finish depend on the part and mold design, so the two terms alone do not establish interchangeability.</p>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">For a drawing-based quotation, indicate the pin diameter and overall length, head and working-end geometry, critical fits, material or treatment, and required quantity. For replacements, include the mating dimensions and describe the wear or damage being addressed.</p>
+        <p class="mt-4 text-sm"><a class="font-medium text-borui-primary underline underline-offset-4" href="/en/products/ejector-components/stepped-ejector-pins/">Compare stepped ejector pins →</a></p>
+      </section>
+    )}
     {!punchLongformPage && (
       <>
         <div class="mt-10 grid gap-8 border-t border-borui-navy/10 pt-8 lg:mt-14 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
