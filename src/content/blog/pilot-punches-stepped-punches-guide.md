@@ -5,7 +5,8 @@ description_en: "How to specify carbide pilot punches and stepped punches for pr
 description_zh: "了解级进模硬质合金导正冲针与台阶冲头的定位直径、导入头部、安装杆部、材料和图纸确认要点。"
 pubDate: 2026-10-25
 updatedDate: 2026-12-01
-heroImage: /images/products/details/carbide-punches--pilot-2026-10-07T13-17-57-118Z.jpg
+heroImage: /images/blog/pilot-stepped-punches-illustration.webp
+heroImageIllustration: true
 body_en: |
   <p class="lead text-lg font-medium text-slate-800">A pilot punch helps locate strip material through a pre-pierced hole in a progressive die. A stepped punch has different diameters along its length to suit its working and mounting geometry. This guide explains which dimensions and operating conditions to review when ordering or replacing either part.</p>
 

@@ -7,9 +7,10 @@ interface Props {
   locale: Locale;
   path: string;
   type?: 'website' | 'article' | 'product';
+  availableLocales?: Locale[];
 }
 
-const { title, description, locale, path, type = 'website' } = Astro.props;
+const { title, description, locale, path, type = 'website', availableLocales = locales } = Astro.props;
 const site = Astro.site?.href ?? 'https://yzxprecision.com';
 const canonical = new URL(path, site).href;
 
@@ -50,7 +51,7 @@ const addressSchema =
 <meta name="geo.position" content="22.7215;114.2543" />
 <meta name="ICBM" content="22.7215, 114.2543" />
 {
-  locales.map((code) => {
+  availableLocales.map((code) => {
     const altPath = path.replace(`/${locale}/`, `/${code}/`);
     return (
       <link rel="alternate" hreflang={localeConfig[code].hreflang} href={new URL(altPath, site).href} />

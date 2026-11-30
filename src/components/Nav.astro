@@ -3,8 +3,8 @@ import LangSwitch from './LangSwitch.astro';
 import {productCenterGroups,groupProducts,groupPath,productPath,catalogText} from '@/data/catalog';
 import {catalogUI} from '@/data/catalog-ui';
 import {localizedPath,type Dictionary,type Locale} from '@/i18n/utils';
-interface Props {locale:Locale;t:Dictionary;currentPath:string;}
-const {locale,t,currentPath}=Astro.props;
+interface Props {locale:Locale;t:Dictionary;currentPath:string;availableLocales?:Locale[];}
+const {locale,t,currentPath,availableLocales}=Astro.props;
 const ui=catalogUI(locale);
 const otherLinks=[{href:localizedPath('/custom-oem/',locale),label:t.nav.customOem},{href:localizedPath('/factory/',locale),label:t.nav.factory},{href:localizedPath('/blog/',locale),label:t.nav.blog},{href:localizedPath('/contact/',locale),label:t.nav.contact}];
 ---
@@ -35,7 +35,7 @@ const otherLinks=[{href:localizedPath('/custom-oem/',locale),label:t.nav.customO
       {otherLinks.map(l=><a href={l.href} class="py-3 text-sm text-slate-700 hover:underline" aria-current={currentPath===l.href?'page':undefined}>{l.label}</a>)}
     </nav>
     <div class="flex shrink-0 items-center gap-2 xl:gap-4">
-      <LangSwitch locale={locale} currentPath={currentPath} />
+      <LangSwitch locale={locale} currentPath={currentPath} availableLocales={availableLocales} />
       <a class="btn-primary hidden !px-4 !text-xs xl:inline-block" href={localizedPath('/contact/',locale)}>{ui.quote}</a>
       <details class="mobile-menu lg:hidden" data-nav-panel>
         <summary class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center border border-borui-navy/20 px-2 text-sm" aria-label={ui.menu}><span aria-hidden="true">☰</span><span class="sr-only">{ui.menu}</span></summary>

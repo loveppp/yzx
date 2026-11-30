@@ -8,6 +8,7 @@ export async function getStaticPaths() {
   const paths = [];
   for (const locale of locales) {
     for (const post of posts) {
+      if (post.data.availableLocales && !post.data.availableLocales.includes(locale)) continue;
       paths.push({ params: { locale, slug: post.slug } });
     }
   }
@@ -51,7 +52,7 @@ const jsonLd = {
 };
 ---
 
-<Layout title={pageTitle} description={description} path={path}>
+<Layout title={pageTitle} description={description} path={path} availableLocales={entry.data.availableLocales}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <article class="section-padding">
@@ -76,14 +77,15 @@ const jsonLd = {
 
       {
         entry.data.heroImage && (
-          <div class="mt-8 overflow-hidden rounded-sm border border-borui-navy/10 bg-borui-light shadow-sm">
+          <figure class="mt-8 overflow-hidden rounded-sm border border-borui-navy/10 bg-borui-light shadow-sm">
             <img
               src={entry.data.heroImage}
               alt={title}
-              class="aspect-video w-full object-cover"
+              class:list={['aspect-video w-full', entry.data.heroImageIllustration ? 'object-contain' : 'object-cover']}
               loading="eager"
             />
-          </div>
+            {entry.data.heroImageIllustration && <figcaption class="px-4 py-2 text-xs text-slate-600">{locale === 'zh' ? 'AI 生成的示意图，实际产品以确认图纸为准。' : locale === 'vi' ? 'Hình minh họa do AI tạo; sản phẩm thực tế theo bản vẽ đã xác nhận.' : 'AI-generated illustration; actual components follow the approved drawing.'}</figcaption>}
+          </figure>
         )
       }
 

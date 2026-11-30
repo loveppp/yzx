@@ -5,9 +5,10 @@ import { locales, switchLocalePath, type Locale } from '@/i18n/utils';
 interface Props {
   locale: Locale;
   currentPath: string;
+  availableLocales?: Locale[];
 }
 
-const { locale, currentPath } = Astro.props;
+const { locale, currentPath, availableLocales = locales } = Astro.props;
 ---
 
 <div class="relative">
@@ -18,7 +19,7 @@ const { locale, currentPath } = Astro.props;
     onchange="window.location.href=this.value"
   >
     {
-      locales.map((code) => (
+      availableLocales.map((code) => (
         <option value={switchLocalePath(currentPath, code)} selected={code === locale}>
           {localeConfig[code].nativeName}
         </option>

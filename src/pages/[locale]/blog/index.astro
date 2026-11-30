@@ -12,7 +12,7 @@ const t = useTranslations(locale);
 const path = `/${locale}/blog/`;
 const title = locale === 'zh' ? `${t.blog.title} | 深圳市源智信模具配件有限公司` : `${t.blog.title} | YZX Precision`;
 
-const posts = (await getCollection('blog')).sort(
+const posts = (await getCollection('blog')).filter((post) => !post.data.availableLocales || post.data.availableLocales.includes(locale)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 ---
@@ -31,7 +31,7 @@ const posts = (await getCollection('blog')).sort(
                     <img
                       src={post.data.heroImage}
                       alt={locale === 'zh' ? post.data.title_zh : post.data.title_en}
-                      class="aspect-video w-full object-cover transition-transform duration-300 hover:scale-105 md:aspect-[4/3]"
+                      class:list={['aspect-video w-full transition-transform duration-300 hover:scale-105 md:aspect-[4/3]', post.data.heroImageIllustration ? 'object-contain' : 'object-cover']}
                       loading="lazy"
                     />
                   </a>

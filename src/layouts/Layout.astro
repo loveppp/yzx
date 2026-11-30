@@ -4,16 +4,17 @@ import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import QuickContactFab from '@/components/QuickContactFab.astro';
 import SeoHead from '@/components/SeoHead.astro';
-import { getHtmlLang, getLocaleFromUrl, getTextDirection, useTranslations } from '@/i18n/utils';
+import { getHtmlLang, getLocaleFromUrl, getTextDirection, useTranslations, type Locale } from '@/i18n/utils';
 
 interface Props {
   title: string;
   description: string;
   path?: string;
   quoteHref?: string;
+  availableLocales?: Locale[];
 }
 
-const { title, description, path, quoteHref } = Astro.props;
+const { title, description, path, quoteHref, availableLocales } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 const currentPath = path ?? Astro.url.pathname;
@@ -22,10 +23,10 @@ const currentPath = path ?? Astro.url.pathname;
 <!doctype html>
 <html lang={getHtmlLang(locale)} dir={getTextDirection(locale)}>
   <head>
-    <SeoHead title={title} description={description} locale={locale} path={currentPath} />
+    <SeoHead title={title} description={description} locale={locale} path={currentPath} availableLocales={availableLocales} />
   </head>
   <body class:list={[getTextDirection(locale) === 'rtl' && 'rtl']}>
-    <Nav locale={locale} t={t} currentPath={currentPath} />
+    <Nav locale={locale} t={t} currentPath={currentPath} availableLocales={availableLocales} />
     <main>
       <slot />
     </main>
